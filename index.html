@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Mastery Quiz</title>
+    <meta name="description" content="Test your tech knowledge with our interactive quiz.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Auth Section -->
+        <div id="auth-section" class="glass-panel fade-in">
+            <h1>Tech Mastery</h1>
+            <p class="subtitle">Prove your knowledge in Web Development, Databases, and more.</p>
+            
+            <div id="auth-message" class="hidden"></div>
+
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required autocomplete="username" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required autocomplete="current-password" placeholder="Enter your password">
+                </div>
+                <button type="submit" id="auth-btn" class="btn">Login to Start</button>
+            </form>
+            <a id="toggle-auth" class="toggle-link">Need an account? Register here</a>
+        </div>
+
+        <!-- Loader -->
+        <div id="loading-section" class="glass-panel fade-in hidden" style="text-align: center;">
+            <h2>Loading...</h2>
+            <div class="loader"></div>
+        </div>
+
+        <!-- Subject Selection Section -->
+        <div id="subject-section" class="glass-panel fade-in hidden">
+            <h2>Select a Subject</h2>
+            <p class="subtitle">Choose your area of expertise</p>
+            <div class="subject-grid" id="subject-grid">
+                <button class="subject-card" data-subject="HTML">HTML</button>
+                <button class="subject-card" data-subject="CSS">CSS</button>
+                <button class="subject-card" data-subject="JavaScript">JavaScript</button>
+                <button class="subject-card" data-subject="PHP">PHP</button>
+                <button class="subject-card" data-subject="MySQL">MySQL</button>
+                <button class="subject-card" data-subject="Java">Java</button>
+                <button class="subject-card" data-subject="DBMS">DBMS</button>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section" class="glass-panel fade-in hidden">
+            <div class="quiz-header">
+                <span id="question-tracker">Question 1 of 10</span>
+                <span id="score-tracker">Score: 0</span>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div id="question-container">
+                <h2 class="question-text" id="question-text">Loading question...</h2>
+                <div class="options-container" id="options-container">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+
+            <div class="controls hidden" id="controls">
+                <button id="next-btn" class="btn">Next Question &rarr;</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="glass-panel fade-in hidden">
+            <h2>Quiz Completed!</h2>
+            <p class="subtitle" id="result-message">Here is how you performed:</p>
+            
+            <div class="score-display" id="final-score">0/10</div>
+            
+            <div id="save-message" class="hidden"></div>
+            
+            <button id="restart-btn" class="btn" style="margin-top: 2rem;">Retake Quiz</button>
+            <button id="logout-btn" class="btn" style="margin-top: 1rem; background: rgba(255,255,255,0.1);">Logout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
